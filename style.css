@@ -76,6 +76,34 @@ body {
     line-height: 1.6;
     color: var(--text);
     background-color: var(--background);
+    isolation: isolate;
+}
+
+/* Static graph sketches stay in the side margins, clear of the text. */
+@media (min-width: 68rem) {
+    body::before,
+    body::after {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        top: 15rem;
+        bottom: 0;
+        width: max(0px, calc((100vw - var(--content-width)) / 2 - 2.5rem));
+        max-width: 22rem;
+        background: url('margin-graph.svg') left top / 100% auto no-repeat;
+        pointer-events: none;
+    }
+
+    body::before {
+        left: 0;
+    }
+
+    body::after {
+        right: 0;
+        top: 22rem;
+        transform: scaleX(-1);
+        background-position: left -8rem;
+    }
 }
 
 /* Header */
